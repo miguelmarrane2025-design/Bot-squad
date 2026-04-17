@@ -1,8 +1,8 @@
 // skills/executors/audience-builder-skill.js
 // Skill: AudienceBuilder — Cria estratégia de construção de audiência qualificada.
 
-import { openaiStrong } from '../../integrations/openai.js';
-import { log } from '../../core/logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { log } from './core/logger.js';
 
 export default async function audienceBuilderSkill(ctx, params, tools) {
   const { webSearch, memoryMCP } = tools;

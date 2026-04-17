@@ -1,8 +1,8 @@
 // skills/executors/content-scheduler-skill.js
 // Skill: ContentScheduler — Cria calendário editorial estratégico e otimizado.
 
-import { openaiStrong } from '../../integrations/openai.js';
-import { log } from '../../core/logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { log } from './core/logger.js';
 
 export default async function contentSchedulerSkill(ctx, params, tools) {
   const { memoryMCP } = tools;

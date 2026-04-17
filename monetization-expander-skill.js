@@ -2,8 +2,8 @@
 // Skill: MonetizationExpander — Mapeia e expande todas as formas de monetização do nicho.
 // Cria um ecossistema de receita com múltiplos produtos e fluxos de caixa.
 
-import { openaiStrong } from '../../integrations/openai.js';
-import { log } from '../../core/logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { log } from './core/logger.js';
 
 export default async function monetizationExpanderSkill(ctx, params, tools) {
   const { webSearch, memoryMCP } = tools;

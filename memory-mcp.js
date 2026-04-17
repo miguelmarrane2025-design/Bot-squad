@@ -5,7 +5,7 @@
 import fs from 'fs-extra';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { log } from '../core/logger.js';
+import { log } from './core/logger.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const STORAGE_BASE = process.env.STORAGE_PATH

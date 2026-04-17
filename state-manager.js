@@ -3,8 +3,8 @@
 // Separa estado de sessão (volátil) de estado de negócio (persistente).
 // Fornece locks distribuídos para evitar race conditions em workflows.
 
-import { memoryMCP } from '../mcps/memory-mcp.js';
-import { log } from '../core/logger.js';
+import { memoryMCP } from './mcps/memory-mcp.js';
+import { log } from './core/logger.js';
 
 class StateManager {
   constructor() {

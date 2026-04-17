@@ -3,12 +3,12 @@
 // Encadeia skills, gerencia dependências, trata falhas e otimiza execução paralela.
 // É a camada acima do skill-manager — decide QUANDO e COMO executar cada skill.
 
-import { skillManager } from '../skills/skill-manager.js';
+import { skillManager } from './skills/skill-manager.js';
 import { contextManager } from './context-manager.js';
 import { stateManager } from './state-manager.js';
-import { log } from '../core/logger.js';
-import { openaiStrong } from '../integrations/openai.js';
-import { decisionEngine } from '../core/decision-engine.js';
+import { log } from './core/logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { decisionEngine } from './core/decision-engine.js';
 
 // Definição de workflows compostos (múltiplas skills encadeadas)
 const WORKFLOWS = {

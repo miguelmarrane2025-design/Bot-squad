@@ -3,9 +3,9 @@
 // Enriquece, consolida e persiste o estado do usuário entre interações.
 // Resolve ambiguidades e mantém coerência entre skills encadeadas.
 
-import { openaiStrong } from '../integrations/openai.js';
-import { memoryMCP } from '../mcps/memory-mcp.js';
-import { log } from '../core/logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { memoryMCP } from './mcps/memory-mcp.js';
+import { log } from './core/logger.js';
 
 class ContextManager {
   constructor() {

@@ -4,7 +4,7 @@
 
 import axios from 'axios';
 import * as cheerio from 'cheerio';
-import { log } from '../core/logger.js';
+import { log } from './core/logger.js';
 
 class WebSearch {
   constructor() {

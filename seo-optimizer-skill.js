@@ -1,8 +1,8 @@
 // skills/executors/seo-optimizer-skill.js
 // Skill: SEOOptimizer — Otimiza conteúdo para busca orgânica no YouTube e Google.
 
-import { openaiStrong } from '../../integrations/openai.js';
-import { log } from '../../core/logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { log } from './core/logger.js';
 
 export default async function seoOptimizerSkill(ctx, params, tools) {
   const { webSearch, memoryMCP } = tools;

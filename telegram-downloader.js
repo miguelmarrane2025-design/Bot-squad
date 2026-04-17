@@ -7,7 +7,7 @@ import axios from 'axios';
 import fs from 'fs-extra';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { log } from '../core/logger.js';
+import { log } from './core/logger.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DOWNLOAD_DIR = process.env.DOWNLOAD_PATH

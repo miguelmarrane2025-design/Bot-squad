@@ -3,8 +3,8 @@
 // Extrai padrões de conteúdo, retenção, hooks e estratégias vencedoras.
 // Integrado ao Growth Engine para análise aprofundada e score de conteúdo.
 
-import { log } from '../../core/logger.js';
-import { growthEngine } from '../../modules/growth-engine.js';
+import { log } from './core/logger.js';
+import { growthEngine } from './modules/growth-engine.js';
 
 export default async function hunterSkill(ctx, params, tools) {
   const { openaiStrong, webSearch, webScraper, memoryMCP } = tools;

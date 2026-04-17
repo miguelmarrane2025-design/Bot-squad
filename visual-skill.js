@@ -2,7 +2,7 @@
 // Skill: VisualSkill — Dirige criação visual: carrosséis, thumbs e criativos.
 // Adapter que integra workers visuais ao sistema de skills.
 
-import { log } from '../../core/logger.js';
+import { log } from './core/logger.js';
 
 export default async function visualSkill(ctx, params, tools) {
   const { openaiStrong, memoryMCP } = tools;

@@ -2,7 +2,7 @@
 // Skill: NicheSkill — Adapter para análise profunda de nicho de mercado.
 // Avalia viabilidade, concorrência, dores e oportunidades de um nicho.
 
-import { log } from '../../core/logger.js';
+import { log } from './core/logger.js';
 
 export default async function nicheSkill(ctx, params, tools) {
   const { openaiStrong, webSearch, memoryMCP } = tools;

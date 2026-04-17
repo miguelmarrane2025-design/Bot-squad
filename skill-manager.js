@@ -4,12 +4,12 @@
 // Cada skill é um módulo especializado com capacidade de raciocinar,
 // buscar na web e executar tarefas complexas.
 
-import { log } from '../core/logger.js';
-import { openaiStrong } from '../integrations/openai.js';
-import { webSearch } from '../mcps/web-search.js';
-import { webScraper } from '../mcps/web-scraper.js';
-import { memoryMCP } from '../mcps/memory-mcp.js';
-import { decisionEngine } from '../core/decision-engine.js';
+import { log } from './core/logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { webSearch } from './mcps/web-search.js';
+import { webScraper } from './mcps/web-scraper.js';
+import { memoryMCP } from './mcps/memory-mcp.js';
+import { decisionEngine } from './core/decision-engine.js';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // REGISTRO COMPLETO DE SKILLS (37 skills)

@@ -6,8 +6,8 @@
 // 4. Sistema de score para copy e conteúdo
 // 5. Reprodução de padrões virais adaptados ao nicho
 
-import { log } from '../core/logger.js';
-import { parseJsonSafe } from '../core/json-validator.js';
+import { log } from './core/logger.js';
+import { parseJsonSafe } from './core/json-validator.js';
 
 // Pesos para o sistema de score de conteúdo
 const SCORE_PESOS = {

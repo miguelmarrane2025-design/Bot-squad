@@ -2,7 +2,7 @@
 // Skill: CopySkill — Adapter que integra o squad copy-generator ao sistema de skills.
 // Gera copy persuasiva para produtos, anúncios e páginas de vendas.
 
-import { log } from '../../core/logger.js';
+import { log } from './core/logger.js';
 
 export default async function copySkill(ctx, params, tools) {
   const { openaiStrong, memoryMCP } = tools;

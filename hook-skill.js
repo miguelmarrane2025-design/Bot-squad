@@ -2,7 +2,7 @@
 // Skill: HookSkill — Gera hooks virais e ganchos de alta retenção para conteúdo.
 // Especializado em primeiros 3 segundos de vídeo, aberturas de copy e títulos.
 
-import { log } from '../../core/logger.js';
+import { log } from './core/logger.js';
 
 export default async function hookSkill(ctx, params, tools) {
   const { openaiStrong, webSearch, memoryMCP } = tools;

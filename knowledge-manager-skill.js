@@ -2,8 +2,8 @@
 // Skill: KnowledgeManager — Gerencia a base de conhecimento do bot.
 // Permite consultar, exportar, limpar e organizar tudo que foi aprendido.
 
-import { openaiStrong } from '../../integrations/openai.js';
-import { log } from '../../core/logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { log } from './core/logger.js';
 
 export default async function knowledgeManagerSkill(ctx, params, tools) {
   const { memoryMCP } = tools;

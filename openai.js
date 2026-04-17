@@ -2,14 +2,25 @@
 // Integração OpenAI com retry exponencial, rate limit handling e timeout.
 // Substitui a versão anterior com suporte a backoff automático.
 
+import 'dotenv/config';
 import OpenAI from 'openai';
-import { log } from '../core/logger.js';
+import { log } from './core/logger.js';
 
-const client = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
+const OPENAI_KEYS = [
+  process.env.OPENAI_API_KEY,
+  process.env.OPENAI_API_KEY_1,
+  process.env.OPENAI_API_KEY_2
+].filter(Boolean).filter((key, index, keys) => keys.indexOf(key) === index);
+
+const CLIENT_CONFIG = {
   timeout: parseInt(process.env.OPENAI_TIMEOUT_MS || '60000'),
   maxRetries: 0 // Gerenciamos retry manualmente para controle total
-});
+};
+
+const clients = OPENAI_KEYS.map(apiKey => new OpenAI({
+  apiKey,
+  ...CLIENT_CONFIG
+}));
 
 const MODELOS = {
   forte: process.env.OPENAI_MODEL_STRONG || 'gpt-4o',
@@ -61,7 +72,7 @@ async function chamarOpenAI(messages, opcoes = {}) {
         params.response_format = responseFormat;
       }
 
-      const response = await client.chat.completions.create(params);
+      const response = await criarComFallback(params);
       const conteudo = response.choices[0]?.message?.content || '';
 
       if (tentativa > 1) {
@@ -84,6 +95,29 @@ async function chamarOpenAI(messages, opcoes = {}) {
       await sleep(delayMs);
     }
   }
+}
+
+async function criarComFallback(params) {
+  let ultimoErro = null;
+
+  for (let index = 0; index < clients.length; index++) {
+    try {
+      if (index > 0) {
+        log('warn', `[OpenAI] Tentando chave fallback ${index + 1}`);
+      }
+
+      return await clients[index].chat.completions.create(params);
+    } catch (err) {
+      ultimoErro = err;
+
+      if (index < clients.length - 1) {
+        log('warn', `[OpenAI] Falha com chave ${index + 1}: ${err.message}`);
+        continue;
+      }
+    }
+  }
+
+  throw ultimoErro;
 }
 
 /**

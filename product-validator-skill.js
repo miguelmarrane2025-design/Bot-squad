@@ -1,8 +1,8 @@
 // skills/executors/product-validator-skill.js
 // Skill: ProductValidator — Valida a viabilidade de um produto/ideia ANTES de criar.
 
-import { openaiStrong } from '../../integrations/openai.js';
-import { log } from '../../core/logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { log } from './core/logger.js';
 
 export default async function productValidatorSkill(ctx, params, tools) {
   const { webSearch, memoryMCP } = tools;

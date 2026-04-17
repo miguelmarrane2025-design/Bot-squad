@@ -2,7 +2,7 @@
 // Usa OpenAI (modelo forte) para entender o que o usuário quer.
 // Retorna um objeto JSON estruturado com domain, task, e parâmetros.
 
-import { openaiStrong } from '../integrations/openai.js';
+import { openaiStrong } from './integrations/openai.js';
 import { parseJsonSafe, callIAComRetry } from './json-validator.js';
 import { log } from './logger.js';
 

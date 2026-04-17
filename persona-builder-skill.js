@@ -1,8 +1,8 @@
 // skills/executors/persona-builder-skill.js
 // Skill: PersonaBuilder — Constrói avatar/persona ultra-detalhada com dados reais.
 
-import { openaiStrong } from '../../integrations/openai.js';
-import { log } from '../../core/logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { log } from './core/logger.js';
 
 export default async function personaBuilderSkill(ctx, params, tools) {
   const { webSearch, memoryMCP } = tools;

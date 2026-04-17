@@ -2,8 +2,8 @@
 // Skill: CreativeTester — Avalia e pontua criativos ANTES de publicar.
 // Usa critérios psicológicos + dados de mercado para prever performance.
 
-import { openaiStrong } from '../../integrations/openai.js';
-import { log } from '../../core/logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { log } from './core/logger.js';
 
 export default async function creativeTesterSkill(ctx, params, tools) {
   const { webSearch, memoryMCP } = tools;

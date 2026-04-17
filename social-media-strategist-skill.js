@@ -1,8 +1,8 @@
 // skills/executors/social-media-strategist-skill.js
 // Skill: SocialMediaStrategist — Cria estratégia completa de redes sociais.
 
-import { openaiStrong } from '../../integrations/openai.js';
-import { log } from '../../core/logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { log } from './core/logger.js';
 
 export default async function socialMediaStrategistSkill(ctx, params, tools) {
   const { webSearch, memoryMCP } = tools;

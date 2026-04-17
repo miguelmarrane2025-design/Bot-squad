@@ -1,8 +1,8 @@
 // skills/executors/retention-optimizer-skill.js
 // Skill: RetentionOptimizer — Otimiza scripts de vídeo para máxima retenção.
 
-import { openaiStrong } from '../../integrations/openai.js';
-import { log } from '../../core/logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { log } from './core/logger.js';
 
 export default async function retentionOptimizerSkill(ctx, params, tools) {
   const { webSearch, memoryMCP } = tools;

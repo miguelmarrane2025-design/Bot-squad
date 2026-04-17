@@ -2,7 +2,7 @@
 // Skill: MarketSkill — Pesquisa automatizada de mercado, tendências e concorrentes.
 // Adapter do worker de autopesquisa integrado ao sistema de skills.
 
-import { log } from '../../core/logger.js';
+import { log } from './core/logger.js';
 
 export default async function marketSkill(ctx, params, tools) {
   const { openaiStrong, webSearch, memoryMCP } = tools;

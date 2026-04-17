@@ -2,10 +2,10 @@
 // Skill: AudioSkill — Analisa IRs, presets e tom de guitarra com IA.
 // Adapter que integra workers de áudio ao sistema de skills.
 
-import { log } from '../../core/logger.js';
-import { parseJsonSafe } from '../../core/json-validator.js';
-import { irProcessor } from '../../workers/audio/ir-processor.js';
-import { presetAutoGenerator } from '../../workers/audio/preset-auto-generator.js';
+import { log } from './core/logger.js';
+import { parseJsonSafe } from './core/json-validator.js';
+import { irProcessor } from './workers/audio/ir-processor.js';
+import { presetAutoGenerator } from './workers/audio/preset-auto-generator.js';
 
 export default async function audioSkill(ctx, params, tools) {
   const { openaiStrong, memoryMCP } = tools;

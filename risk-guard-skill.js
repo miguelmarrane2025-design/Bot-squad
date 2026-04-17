@@ -2,8 +2,8 @@
 // Skill: RiskGuard — Detecta e previne riscos em copy, ofertas e estratégias.
 // Verifica conformidade, promessas exageradas, claims ilegais e proteção de dados.
 
-import { openaiStrong } from '../../integrations/openai.js';
-import { log } from '../../core/logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { log } from './core/logger.js';
 
 export default async function riskGuardSkill(ctx, params, tools) {
   const { memoryMCP } = tools;

@@ -2,7 +2,7 @@
 // Recebe a intenção classificada e quebra em etapas executáveis.
 // Cada etapa aponta para um módulo/worker específico.
 
-import { openaiStrong } from '../integrations/openai.js';
+import { openaiStrong } from './integrations/openai.js';
 import { log } from './logger.js';
 
 // Planos pré-definidos por domain/task (executados sem chamar OpenAI)
@@ -650,6 +650,6 @@ Retorne APENAS JSON com a estrutura:
 }
 
 // Import tardio para evitar circular dependency
-import { openaiStrong as _openaiStrong } from '../integrations/openai.js';
+import { openaiStrong as _openaiStrong } from './integrations/openai.js';
 
 export const planner = new Planner();

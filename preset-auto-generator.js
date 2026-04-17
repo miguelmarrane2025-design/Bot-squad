@@ -2,8 +2,8 @@
 // Geração automática de presets por estilo musical com sugestão via IA.
 // Suporta: worship, gospel, ambient, rock leve, lead, rhythm (e mais).
 
-import { log } from '../../core/logger.js';
-import { parseJsonSafe } from '../../core/json-validator.js';
+import { log } from './core/logger.js';
+import { parseJsonSafe } from './core/json-validator.js';
 
 // Base de presets por estilo (valores iniciais antes da IA refinar)
 const PRESETS_BASE = {

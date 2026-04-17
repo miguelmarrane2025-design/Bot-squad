@@ -2,8 +2,8 @@
 // Skill: OfferBuilder — Constrói ofertas irresistíveis com stack de valor completo.
 // Usa frameworks como Value Equation, Hormozi Stack e dados de mercado real.
 
-import { openaiStrong } from '../../integrations/openai.js';
-import { log } from '../../core/logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { log } from './core/logger.js';
 
 export default async function offerBuilderSkill(ctx, params, tools) {
   const { webSearch, memoryMCP } = tools;
