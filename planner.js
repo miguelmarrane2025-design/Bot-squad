@@ -101,6 +101,24 @@ const PLANOS_FIXOS = {
     ]
   }),
 
+  'audio/analyze_audio': (intencao, sessao) => ({
+    domain: 'audio',
+    task: 'analyze_audio',
+    descricao: '🎧 Analisando timbre de referência e traduzindo para devices',
+    steps: [
+      {
+        modulo: 'skills/skill-runner',
+        acao: 'executar',
+        params: {
+          skillId: 'audio_engineer',
+          acao: 'analisar_referencia_tonal',
+          filePath: sessao.ultimoAudio,
+          devices: [intencao.pedaleira || sessao.pedaleira].filter(Boolean)
+        }
+      }
+    ]
+  }),
+
   // ── PEDALEIRA ──────────────────────────────────────────────────────────────
 
   'pedal/create_preset': (intencao, sessao) => ({

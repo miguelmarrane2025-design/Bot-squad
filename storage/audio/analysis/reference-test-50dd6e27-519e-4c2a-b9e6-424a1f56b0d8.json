@@ -1,0 +1,71 @@
+{
+  "id": "50dd6e27-519e-4c2a-b9e6-424a1f56b0d8",
+  "filePath": "/tmp/reference-test.wav",
+  "fileName": "reference-test.wav",
+  "analyzedAt": "2026-04-17T14:39:07.364Z",
+  "engine": "heuristic_reference_tone_analyzer_v1",
+  "honestyNote": "Inferência por família tonal e traços perceptíveis. Não tenta adivinhar o amp exato.",
+  "technical": {
+    "sampleRate": 44100,
+    "numChannels": 1,
+    "bitsPerSample": 16,
+    "durationSeconds": 2,
+    "format": "wav_pcm"
+  },
+  "perceptual": {
+    "ganho": 6.8,
+    "brilho": 0,
+    "graves": 10,
+    "medios": 0,
+    "harsh": 0,
+    "compressaoPercebida": 3.42,
+    "ambiencia": 4.59,
+    "delayReverb": 3.62
+  },
+  "derivedFeatures": {
+    "rmsDb": -15.69,
+    "peakDb": -6.94,
+    "crestFactor": 2.74,
+    "zeroCrossRate": 0.011,
+    "dynamicsSpread": 0.1628,
+    "sustainRatio": 0.4948,
+    "spectralCentroidHz": 180.4,
+    "lowEnergyRatio": 0.9993,
+    "lowMidEnergyRatio": 0.0005,
+    "midEnergyRatio": 0.0002,
+    "highMidEnergyRatio": 0,
+    "highEnergyRatio": 0
+  },
+  "tonalFamily": {
+    "primary": {
+      "id": "fender_like",
+      "confidence": 0.575
+    },
+    "alternatives": [
+      {
+        "id": "dumble_like",
+        "confidence": 0.567
+      },
+      {
+        "id": "benson_like",
+        "confidence": 0.563
+      }
+    ]
+  },
+  "probableUse": {
+    "primary": {
+      "id": "worship_clean",
+      "confidence": 0.567
+    },
+    "alternatives": [
+      {
+        "id": "church_drive",
+        "confidence": 0.567
+      },
+      {
+        "id": "emotional_lead",
+        "confidence": 0.545
+      }
+    ]
+  }
+}

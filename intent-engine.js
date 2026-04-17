@@ -138,6 +138,19 @@ class IntentEngine {
         resumo: 'Foto recebida — leitura de pedaleira'
       };
     }
+    if (sessao.ultimoAudio) {
+      return {
+        domain: 'audio',
+        task: 'analyze_audio',
+        style: sessao.estilo,
+        context: sessao.contexto,
+        guitarra: sessao.guitarra,
+        pedaleira: sessao.pedaleira,
+        objetivo: sessao.ajustesTonais,
+        confianca: 0.72,
+        resumo: 'Áudio recebido — análise de timbre de referência'
+      };
+    }
     return null;
   }
 
@@ -147,6 +160,8 @@ class IntentEngine {
 
     if (t.includes('carrossel')) return { domain: 'visual', task: 'create_carousel', confianca: 0.8, resumo: 'Criar carrossel' };
     if (t.includes('thumb')) return { domain: 'visual', task: 'create_thumb', confianca: 0.8, resumo: 'Criar thumbnail' };
+    if (t.includes('referencia') && t.includes('timbre')) return { domain: 'audio', task: 'analyze_audio', confianca: 0.82, resumo: 'Analisar timbre de referência' };
+    if (t.includes('analisar audio') || t.includes('análise de áudio') || t.includes('analise de audio')) return { domain: 'audio', task: 'analyze_audio', confianca: 0.78, resumo: 'Analisar áudio' };
     if (t.includes('refina') || t.includes('refine') || t.includes('ir')) return { domain: 'audio', task: 'refine_ir', confianca: 0.75, resumo: 'Refinar IR' };
     if (t.includes('infoproduto') || t.includes('produto')) return { domain: 'content', task: 'create_product', confianca: 0.8, resumo: 'Criar produto' };
     if (t.includes('tráfego') || t.includes('trafego') || t.includes('hook')) return { domain: 'content', task: 'create_traffic', confianca: 0.8, resumo: 'Criar tráfego' };

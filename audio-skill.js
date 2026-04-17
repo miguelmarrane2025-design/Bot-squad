@@ -6,6 +6,8 @@ import { log } from './core/logger.js';
 import { parseJsonSafe } from './core/json-validator.js';
 import { irProcessor } from './workers/audio/ir-processor.js';
 import { presetAutoGenerator } from './workers/audio/preset-auto-generator.js';
+import referenceToneSkill from './reference-tone-skill.js';
+import { toneMatchEngine } from './workers/audio/tone-match-engine.js';
 
 export default async function audioSkill(ctx, params, tools) {
   const { openaiStrong, memoryMCP } = tools;
@@ -56,6 +58,39 @@ Retorne JSON:
   };
 
   try {
+    if (acao === 'analisar_referencia_tonal') {
+      const result = await referenceToneSkill(ctx, {
+        ...params,
+        filePath: params.filePath || ctx.sessao?.ultimoAudio || ctx.ultimoAudio
+      }, tools);
+
+      if (!result.referenceToneAnalysis) {
+        return result;
+      }
+
+      const deviceSuggestions = toneMatchEngine.generateDeviceSuggestions(
+        result.referenceToneAnalysis,
+        { devices: params.devices }
+      );
+
+      return {
+        ...result,
+        deviceSuggestions,
+        outputs: [
+          ...result.outputs,
+          {
+            tipo: 'texto',
+            conteudo: [
+              '🎛️ *TRADUÇÃO PARA DEVICES*',
+              `Família tonal de base: ${deviceSuggestions.source.tonalFamily}`,
+              `Devices: ${Object.keys(deviceSuggestions.suggestions).join(', ')}`,
+              deviceSuggestions.honestyNote
+            ].join('\n')
+          }
+        ]
+      };
+    }
+
     // ── Preset automático ────────────────────────────────────────────────
     if (acao === 'preset_auto') {
       const presetParams = {
