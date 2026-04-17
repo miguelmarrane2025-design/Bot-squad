@@ -9,7 +9,7 @@ import { log } from './core/logger.js';
 const execFileAsync = promisify(execFile);
 const TEMP_AUDIO_DIR = path.join(os.tmpdir(), 'bot-squad-audio');
 const DIRECT_WAV_EXTENSIONS = new Set(['.wav']);
-const CONVERTIBLE_EXTENSIONS = new Set(['.mp3', '.m4a', '.wav']);
+const CONVERTIBLE_EXTENSIONS = new Set(['.mp3', '.m4a', '.wav', '.ogg', '.oga', '.flac']);
 
 class AudioConverter {
   async prepareForAnalysis(filePath, options = {}) {
@@ -17,7 +17,10 @@ class AudioConverter {
     const extension = path.extname(absolutePath).toLowerCase();
 
     if (!CONVERTIBLE_EXTENSIONS.has(extension)) {
-      throw new Error(`Formato não suportado para conversão/análise: ${extension || 'desconhecido'}. Use mp3, m4a ou wav.`);
+      throw new Error(
+        `Formato não suportado para conversão/análise: ${extension || 'desconhecido'}. ` +
+        'Use mp3, m4a, wav, ogg, oga ou flac.'
+      );
     }
 
     if (DIRECT_WAV_EXTENSIONS.has(extension)) {
