@@ -1,0 +1,21 @@
+{
+  "id": "hormozi-value",
+  "name": "Hormozi Value",
+  "domain": "monetization",
+  "objectives": ["offer", "value", "sales"],
+  "tone": "pragmatico",
+  "style": "resultado, valor e diminuicao de risco",
+  "principles": [
+    "Aumente sonho e probabilidade percebida",
+    "Reduza tempo de resultado",
+    "Reduza esforco e sacrificio percebidos"
+  ],
+  "hookTemplates": [
+    "Como gerar mais resultado com {tema} sem aumentar complexidade.",
+    "A forma mais clara de transformar {tema} em valor percebido alto."
+  ],
+  "ctaTemplates": [
+    "Acesse e veja como elevar o valor da oferta.",
+    "Entre agora e torne a decisao de compra mais facil."
+  ]
+}

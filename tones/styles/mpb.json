@@ -1,0 +1,14 @@
+{
+  "nome": "MPB",
+  "subestilos": ["mpb moderna", "bossa pop", "mpb de estúdio"],
+  "caracteristicas_sonoras": ["clean refinado", "grave comedido", "medios musicais", "brilho suave"],
+  "funcoes_mais_comuns": ["clean", "rhythm", "lead"],
+  "sugestoes_eq": {
+    "low_cut_hz": 85,
+    "high_cut_hz": 7000,
+    "graves": "delicados",
+    "medios": "orgânicos e presentes",
+    "agudos": "macios e claros"
+  },
+  "observacoes_de_uso": ["priorize musicalidade sobre peso", "ambiencia curta normalmente funciona melhor", "evite excesso de saturacao"]
+}

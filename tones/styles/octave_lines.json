@@ -1,0 +1,11 @@
+{
+  "id": "octave_lines",
+  "nome": "Octave Lines",
+  "subestilos": ["anthemic_octaves", "lead_octaves", "hook_line"],
+  "caracteristicas_sonoras": ["mids fortes", "grave enxuto", "ataque claro", "presenca musical"],
+  "blends_recomendados": ["70/30", "75/25"],
+  "eq_sugerida": { "low_cut_hz": 100, "high_cut_hz": 7700, "harsh_cut_db": -2.9, "presence_db": 1.3 },
+  "funcao_na_banda": "destacar hooks instrumentais sem ocupar demais o vocal",
+  "observacoes_de_mix": ["segurar oitavas com menos gain", "controle de grave e essencial", "IR muito aberto deixa artificial"],
+  "ladspa": { "saturation_drive": 1.2, "warmth": 0.25 }
+}

@@ -1,0 +1,14 @@
+{
+  "nome": "Reggae",
+  "subestilos": ["roots reggae", "dub reggae", "reggae pop"],
+  "caracteristicas_sonoras": ["clean seco", "skank percussivo", "ambiencia contida", "ataque curto"],
+  "funcoes_mais_comuns": ["clean", "rhythm", "ambient-pad"],
+  "sugestoes_eq": {
+    "low_cut_hz": 100,
+    "high_cut_hz": 7000,
+    "graves": "reduzidos para sobrar para baixo",
+    "medios": "claros e secos",
+    "agudos": "controlados"
+  },
+  "observacoes_de_uso": ["deixe espaço para baixo e batera", "spring ou dub delay com moderação", "ataque curto é parte do estilo"]
+}

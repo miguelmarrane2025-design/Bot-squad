@@ -1,0 +1,8 @@
+{
+  "id": "high_gain",
+  "nome": "High Gain",
+  "caracteristicas": ["sustain longo", "grave controlado", "definicao"],
+  "eq_base": { "low_cut_hz": 105, "high_cut_hz": 7200, "harsh_cut_db": -3.8, "presence_db": 0.9 },
+  "uso_tipico": ["pontes pesadas", "leads mais densos", "arranjos dramaticos"],
+  "transient": 0.64
+}

@@ -1,0 +1,35 @@
+{
+  "id": "mvave_tank_g",
+  "nome": "M-Vave Tank G",
+  "tipo": "pedaleira compacta com IR",
+  "limitacoes": [
+    "headroom limitado em patches com muito efeito",
+    "agudos podem soar artificiais sem high cut agressivo",
+    "mids altos precisam de controle para evitar dureza"
+  ],
+  "correcoes_tipicas": [
+    "low cut entre 85Hz e 95Hz",
+    "harsh cut em 3.2kHz a 3.8kHz",
+    "high cut entre 7.0kHz e 7.8kHz",
+    "presenca moderada abaixo de 2dB"
+  ],
+  "observacoes_de_uso": [
+    "funciona melhor com blend de IR mais fechado",
+    "usar delays e reverbs com mix moderado para nao embolar",
+    "ganho de amp deve ficar abaixo do necessario e compensar com volume"
+  ],
+  "sugestoes_por_estilo": {
+    "worship": "usar blends 75/25 ou 80/20 com reverb hall controlado",
+    "gospel": "dar prioridade a definicao de palhetada e mids focados",
+    "ambient_worship": "menos brilho artificial e mais sustain pelo reverb"
+  },
+  "eq_base": {
+    "low_cut_hz": 90,
+    "harsh_cut_db": -3.2,
+    "high_cut_hz": 7600,
+    "presence_db": 1.1
+  },
+  "ladspa": {
+    "compressor_mix": 0.1
+  }
+}

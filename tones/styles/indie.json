@@ -1,0 +1,14 @@
+{
+  "nome": "Indie",
+  "subestilos": ["indie rock", "dream indie", "lo-fi indie"],
+  "caracteristicas_sonoras": ["textura", "jangly clean", "grão moderado", "caráter"],
+  "funcoes_mais_comuns": ["clean", "crunch", "rhythm", "ambient-pad"],
+  "sugestoes_eq": {
+    "low_cut_hz": 90,
+    "high_cut_hz": 7600,
+    "graves": "leves",
+    "medios": "equilibrados com cor",
+    "agudos": "granulados e musicais"
+  },
+  "observacoes_de_uso": ["chorus e tremolo combinam bem", "aceita um pouco de imperfeicao", "camadas complementares funcionam melhor que paredes de som"]
+}

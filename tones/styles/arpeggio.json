@@ -1,0 +1,11 @@
+{
+  "id": "arpeggio",
+  "nome": "Arpeggio",
+  "subestilos": ["verse_arpeggio", "dotted_eighth", "broken_chords"],
+  "caracteristicas_sonoras": ["nota articulada", "topo suave", "grave limpo", "claridade"],
+  "blends_recomendados": ["80/20", "75/25"],
+  "eq_sugerida": { "low_cut_hz": 95, "high_cut_hz": 7600, "harsh_cut_db": -3.1, "presence_db": 1.2 },
+  "funcao_na_banda": "desenhar movimento ritmico e harmonico",
+  "observacoes_de_mix": ["deixar ataque presente mas sem picotar", "controlar repetições de delay", "single coils pedem mais corpo"],
+  "ladspa": { "saturation_drive": 0.95, "warmth": 0.25 }
+}

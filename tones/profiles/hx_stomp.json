@@ -1,0 +1,35 @@
+{
+  "id": "hx_stomp",
+  "nome": "HX Stomp",
+  "tipo": "modelador avancado com IR",
+  "limitacoes": [
+    "IR mal filtrado ressalta harsh em high mids",
+    "presets complexos podem perder organicidade por excesso de processamento",
+    "grave excessivo faz a base sumir na mix de igreja"
+  ],
+  "correcoes_tipicas": [
+    "low cut entre 80Hz e 90Hz",
+    "high cut entre 7.8kHz e 8.5kHz",
+    "harsh cut suave em 3.3kHz",
+    "compressao em paralelo leve em vez de squash pesado"
+  ],
+  "observacoes_de_uso": [
+    "permite chegar perto de Fractal e Quad Cortex se o ganho e a IR forem controlados",
+    "use snapshots para funcao na banda em vez de mudar radicalmente o timbre",
+    "para worship moderno, menos drive e mais depth de ambiencia"
+  ],
+  "sugestoes_por_estilo": {
+    "worship": "IR 75/25 com presence moderada e delays stereo",
+    "gospel": "mais ataque de medios e menos reverb",
+    "ambient_worship": "preservar ataque com low cut um pouco mais alto"
+  },
+  "eq_base": {
+    "low_cut_hz": 84,
+    "harsh_cut_db": -2.8,
+    "high_cut_hz": 8050,
+    "presence_db": 1.5
+  },
+  "ladspa": {
+    "compressor_mix": 0.14
+  }
+}

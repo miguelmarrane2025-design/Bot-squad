@@ -1,0 +1,11 @@
+{
+  "id": "emotional_lead",
+  "nome": "Emotional Lead",
+  "subestilos": ["singing_lead", "slow_bend", "anthemic_line"],
+  "caracteristicas_sonoras": ["sustain cantado", "presence doce", "mids nobres", "reverb controlado"],
+  "blends_recomendados": ["70/30", "75/25"],
+  "eq_sugerida": { "low_cut_hz": 94, "high_cut_hz": 7850, "harsh_cut_db": -2.7, "presence_db": 1.6 },
+  "funcao_na_banda": "carregar melodias que respondem ao vocal",
+  "observacoes_de_mix": ["midrange precisa cortar sem soar fino", "menos gain do que parece necessario", "delay deve apoiar fraseado"],
+  "ladspa": { "saturation_drive": 1.4, "warmth": 0.35 }
+}

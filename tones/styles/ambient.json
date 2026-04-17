@@ -1,0 +1,14 @@
+{
+  "nome": "Ambient",
+  "subestilos": ["drone ambient", "cinematic ambient", "post ambient"],
+  "caracteristicas_sonoras": ["cauda longa", "ataque suavizado", "camada ampla", "pouca agressividade"],
+  "funcoes_mais_comuns": ["ambient-pad", "clean", "lead"],
+  "sugestoes_eq": {
+    "low_cut_hz": 110,
+    "high_cut_hz": 7200,
+    "graves": "limpos para nao acumular",
+    "medios": "suaves",
+    "agudos": "aveludados"
+  },
+  "observacoes_de_uso": ["use swell e volume pedal quando possivel", "reverbs longos exigem controle de low end", "modulacoes lentas funcionam bem"]
+}

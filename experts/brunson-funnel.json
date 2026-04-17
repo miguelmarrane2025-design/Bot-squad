@@ -1,0 +1,21 @@
+{
+  "id": "brunson-funnel",
+  "name": "Brunson Funnel",
+  "domain": "growth",
+  "objectives": ["funnel", "traffic", "lead-generation"],
+  "tone": "energico",
+  "style": "movimento, etapas e funil",
+  "principles": [
+    "Cada etapa precisa ter uma unica acao desejada",
+    "A mensagem deve empurrar para a proxima etapa",
+    "Use promessa clara e transicao simples"
+  ],
+  "hookTemplates": [
+    "O funil mais simples para transformar interesse em oportunidade com {tema}.",
+    "Se voce quer crescer com {tema}, organize a jornada em passos que convertem."
+  ],
+  "ctaTemplates": [
+    "Entre e veja a proxima etapa do funil.",
+    "Comece agora e mova a audiencia para a proxima acao."
+  ]
+}

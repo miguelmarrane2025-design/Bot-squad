@@ -2,8 +2,8 @@
 // Skill: TrendPredictor — Prevê tendências emergentes antes de viralizar.
 // Analisa sinais fracos de mercado para antecipar o que vai bombar.
 
-import { openaiStrong } from '../../integrations/openai.js';
-import { log } from '../../core/logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { log } from './logger.js';
 
 export default async function trendPredictorSkill(ctx, params, tools) {
   const { webSearch, webScraper, memoryMCP } = tools;

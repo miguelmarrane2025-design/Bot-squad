@@ -1,0 +1,11 @@
+{
+  "id": "worship",
+  "nome": "Worship",
+  "subestilos": ["modern_worship", "congregacional", "cinematic"],
+  "caracteristicas_sonoras": ["clean aberto", "profundidade sem harsh", "ataque redondo", "ambiencia larga"],
+  "blends_recomendados": ["75/25", "80/20"],
+  "eq_sugerida": { "low_cut_hz": 90, "high_cut_hz": 7800, "harsh_cut_db": -3.0, "presence_db": 1.2 },
+  "funcao_na_banda": "preencher sem competir com vocal, teclado e pratos",
+  "observacoes_de_mix": ["evitar excesso de subgrave", "preservar mids suficientes para aparecer na mix", "reverb longo com mix controlado"],
+  "ladspa": { "saturation_drive": 1.1, "warmth": 0.4 }
+}

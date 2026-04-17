@@ -1,0 +1,14 @@
+{
+  "nome": "Sertanejo",
+  "subestilos": ["universitario", "moderno", "romantico"],
+  "caracteristicas_sonoras": ["clean brilhante", "drive controlado", "ataque claro", "presenca na mix"],
+  "funcoes_mais_comuns": ["clean", "rhythm", "lead", "solo"],
+  "sugestoes_eq": {
+    "low_cut_hz": 90,
+    "high_cut_hz": 7800,
+    "graves": "enxutos",
+    "medios": "claros para frases e base",
+    "agudos": "abertos e definidos"
+  },
+  "observacoes_de_uso": ["delays curtos funcionam bem em solos", "partes limpas precisam clareza", "evite exagero de reverb em bases"]
+}

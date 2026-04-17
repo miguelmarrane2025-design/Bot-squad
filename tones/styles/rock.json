@@ -1,0 +1,14 @@
+{
+  "nome": "Rock",
+  "subestilos": ["classic rock", "alternative rock", "hard rock"],
+  "caracteristicas_sonoras": ["mid-forward", "drive firme", "ataque presente", "punch ritmico"],
+  "funcoes_mais_comuns": ["crunch", "rhythm", "lead", "solo"],
+  "sugestoes_eq": {
+    "low_cut_hz": 80,
+    "high_cut_hz": 7000,
+    "graves": "apertados",
+    "medios": "destacados para autoridade",
+    "agudos": "presentes sem excesso de fizz"
+  },
+  "observacoes_de_uso": ["deixe o crunch responder a palhetada", "pedais de boost antes do amp funcionam bem", "na mix corte subgraves"]
+}

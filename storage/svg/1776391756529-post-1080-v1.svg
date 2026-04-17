@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080" role="img" aria-label="Aprenda marketing digital do zero e venda com clareza">
+  <defs>
+    <linearGradient id="bg-0" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#101828"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1080" fill="url(#bg-0)"/>
+  <rect x="64" y="64" width="952" height="952" rx="36" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)"/>
+  <text x="96" y="180" fill="#93c5fd" font-size="34" font-family="Arial, sans-serif" font-weight="700">HOOK</text>
+  <text x="96" y="250" fill="#ffffff" font-size="62" font-family="Arial, sans-serif" font-weight="700">
+    <tspan x="96" dy="0">Aprenda marketing digital do zero e venda com clareza</tspan>
+  </text>
+  <text x="96" y="420" fill="#cbd5e1" font-size="34" font-family="Arial, sans-serif">
+    <tspan x="96" dy="0">Descubra os fundamentos que realmente geram resultado.</tspan>
+    <tspan x="96" dy="54">Aprenda a montar sua primeira oferta e comunicar valor.</tspan>
+  </text>
+  <rect x="96" y="844" width="520" height="108" rx="54" fill="#f59e0b"/>
+  <text x="132" y="912" fill="#111827" font-size="40" font-family="Arial, sans-serif" font-weight="700">Comece agora e valide sua primeira oferta.</text>
+</svg>

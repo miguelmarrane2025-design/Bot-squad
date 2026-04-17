@@ -1,0 +1,35 @@
+{
+  "id": "mvave_blackbox",
+  "nome": "M-Vave Blackbox",
+  "tipo": "pedaleira compacta com IR",
+  "limitacoes": [
+    "brilho artificial aparece rapido com drives e IRs abertos",
+    "grave solto quando o low cut nao e aplicado",
+    "compressao excessiva deixa o ataque pequeno demais"
+  ],
+  "correcoes_tipicas": [
+    "low cut entre 90Hz e 100Hz",
+    "harsh cut entre -3dB e -4dB em 3.4kHz",
+    "high cut por volta de 7.5kHz",
+    "evitar compressor pesado no inicio da cadeia"
+  ],
+  "observacoes_de_uso": [
+    "aproveita bem blends com IR A dominante",
+    "reverbs longos pedem menos presence",
+    "padroes worship soam melhores com ataque menos agressivo"
+  ],
+  "sugestoes_por_estilo": {
+    "worship": "base limpa com blend 80/20 e delays discretos",
+    "gospel": "usar definicao moderada e reduzir brilho de ponte",
+    "clean_worship": "abrir um pouco mais o high cut sem ultrapassar 8kHz"
+  },
+  "eq_base": {
+    "low_cut_hz": 96,
+    "harsh_cut_db": -3.5,
+    "high_cut_hz": 7500,
+    "presence_db": 0.9
+  },
+  "ladspa": {
+    "compressor_mix": 0.12
+  }
+}

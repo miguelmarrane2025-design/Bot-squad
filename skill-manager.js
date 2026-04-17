@@ -4,12 +4,12 @@
 // Cada skill é um módulo especializado com capacidade de raciocinar,
 // buscar na web e executar tarefas complexas.
 
-import { log } from '../core/logger.js';
-import { openaiStrong } from '../integrations/openai.js';
-import { webSearch } from '../mcps/web-search.js';
-import { webScraper } from '../mcps/web-scraper.js';
-import { memoryMCP } from '../mcps/memory-mcp.js';
-import { decisionEngine } from '../core/decision-engine.js';
+import { log } from './logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { webSearch } from './mcps/web-search.js';
+import { webScraper } from './mcps/web-scraper.js';
+import { memoryMCP } from './mcps/memory-mcp.js';
+import { decisionEngine } from './decision-engine.js';
 
 // ═══════════════════════════════════════════════════════════════════════════
 // REGISTRO COMPLETO DE SKILLS (37 skills)
@@ -25,6 +25,14 @@ const SKILLS_REGISTRY = {
     tasks: ['create_copy', 'create_traffic', 'create_funnel'],
     tools: ['web_search', 'memory'],
     executor: 'copy-skill'
+  },
+  'expert_copy': {
+    nome: 'ExpertCopy',
+    descricao: 'Gera copy guiada por expert selecionado por dominio e objetivo',
+    dominios: ['content', 'strategy'],
+    tasks: ['create_copy', 'build_offer', 'plan_strategy'],
+    tools: ['memory'],
+    executor: 'skills/expert-copy-skill'
   },
   'niche_researcher': {
     nome: 'NicheResearcher',
@@ -49,6 +57,14 @@ const SKILLS_REGISTRY = {
     tasks: ['create_carousel', 'create_thumb', 'create_creative'],
     tools: ['web_search', 'memory'],
     executor: 'visual-skill'
+  },
+  'svg_generator': {
+    nome: 'SvgGenerator',
+    descricao: 'Gera SVGs simples a partir de copy aprovada no fluxo',
+    dominios: ['visual', 'content'],
+    tasks: ['generate_svg', 'create_copy'],
+    tools: ['memory'],
+    executor: 'svg-generator-skill'
   },
   'audio_engineer': {
     nome: 'AudioEngineer',
@@ -378,7 +394,7 @@ class SkillManager {
     log('info', `Executando skill: ${skill.nome}`);
 
     try {
-      const { default: executor } = await import(`./executors/${skill.executor}.js`);
+      const { default: executor } = await import(`./${skill.executor}.js`);
 
       const resultado = await executor(ctx, params, {
         webSearch,

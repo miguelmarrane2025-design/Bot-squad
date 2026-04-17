@@ -1,0 +1,8 @@
+{
+  "id": "rhythm",
+  "nome": "Rhythm",
+  "caracteristicas": ["ataque consistente", "grave firme", "abertura moderada"],
+  "eq_base": { "low_cut_hz": 95, "high_cut_hz": 7600, "harsh_cut_db": -3.0, "presence_db": 1.0 },
+  "uso_tipico": ["base principal", "refrão", "camas ritmicas"],
+  "transient": 0.62
+}

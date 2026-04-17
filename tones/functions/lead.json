@@ -1,0 +1,8 @@
+{
+  "id": "lead",
+  "nome": "Lead",
+  "caracteristicas": ["sustain controlado", "midrange cantante", "ataque definido sem harsh"],
+  "eq_base": { "low_cut_hz": 90, "high_cut_hz": 7800, "harsh_cut_db": -2.8, "presence_db": 1.4 },
+  "uso_tipico": ["linhas melodicas", "frases no refrão", "respostas vocais"],
+  "transient": 0.58
+}

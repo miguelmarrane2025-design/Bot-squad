@@ -1,0 +1,15 @@
+{
+  "id": "strat",
+  "nome": "Stratocaster",
+  "pickup_default": "single_coil",
+  "referenceHz": 110,
+  "eq_adjustments": {
+    "low_cut_hz": 95,
+    "high_cut_hz": 7600,
+    "harsh_cut_db": -3.2,
+    "presence_db": 1.1
+  },
+  "harsh_cut_delta_db": -1.2,
+  "blend_bias": "mais corpo para controlar brilho de single coil",
+  "saturation_bias": 0.1
+}

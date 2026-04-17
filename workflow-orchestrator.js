@@ -3,12 +3,13 @@
 // Encadeia skills, gerencia dependências, trata falhas e otimiza execução paralela.
 // É a camada acima do skill-manager — decide QUANDO e COMO executar cada skill.
 
-import { skillManager } from '../skills/skill-manager.js';
+import { skillManager } from './skill-manager.js';
 import { contextManager } from './context-manager.js';
 import { stateManager } from './state-manager.js';
-import { log } from '../core/logger.js';
-import { openaiStrong } from '../integrations/openai.js';
-import { decisionEngine } from '../core/decision-engine.js';
+import { log } from './logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { decisionEngine } from './decision-engine.js';
+import { expertRouter } from './modules/expert-router.js';
 
 // Definição de workflows compostos (múltiplas skills encadeadas)
 const WORKFLOWS = {
@@ -22,7 +23,8 @@ const WORKFLOWS = {
       { skill: 'infoproduct_builder', params: {}, obrigatorio: true },
       { skill: 'product_validator', params: {}, obrigatorio: false },
       { skill: 'offer_builder', params: {}, obrigatorio: true },
-      { skill: 'copy_expert', params: { tipo: 'completa' }, obrigatorio: true },
+      { skill: 'expert_copy', params: { tipo: 'completa', objetivo: 'copy' }, obrigatorio: true },
+      { skill: 'svg_generator', params: { formato: 'post_1080' }, obrigatorio: false },
       { skill: 'hook_hunter', params: {}, obrigatorio: false },
       { skill: 'funnel_architect', params: {}, obrigatorio: false }
     ]
@@ -93,7 +95,7 @@ class WorkflowOrchestrator {
           log('info', `[WorkflowOrchestrator] Step sequencial: ${step.skill}`);
           await stateManager.definir(ctx.userId, 'skill_atual', step.skill);
 
-          const params = { ...step.params, ...(opcoes.params || {}) };
+          const params = await this._prepararParamsStep(step, ctxAtual, opcoes);
           const resultado = await skillManager.executar(step.skill, ctxAtual, params);
 
           if (resultado) {
@@ -114,8 +116,8 @@ class WorkflowOrchestrator {
         log('info', `[WorkflowOrchestrator] Paralelo: ${grupo.map(s => s.skill).join(', ')}`);
 
         const promessas = grupo.map(step => {
-          const params = { ...step.params, ...(opcoes.params || {}) };
-          return skillManager.executar(step.skill, ctxAtual, params)
+          return this._prepararParamsStep(step, ctxAtual, opcoes)
+            .then(params => skillManager.executar(step.skill, ctxAtual, params))
             .then(resultado => ({ step, resultado, sucesso: true }))
             .catch(err => ({ step, erro: err.message, sucesso: false }));
         });
@@ -146,6 +148,9 @@ class WorkflowOrchestrator {
       workflowId,
       descricao: workflow.descricao,
       ctx: ctxAtual,
+      copy: ctxAtual.copy || null,
+      svg: ctxAtual.svg || null,
+      posts: ctxAtual.posts || [],
       resultados,
       sucesso: falhas < 2
     };
@@ -194,6 +199,30 @@ class WorkflowOrchestrator {
     if (grupoAtual.length > 0) grupos.push(grupoAtual);
 
     return grupos;
+  }
+
+  async _prepararParamsStep(step, ctxAtual, opcoes = {}) {
+    const params = { ...step.params, ...(opcoes.params || {}) };
+
+    if (step.skill === 'expert_copy' && !params.expertId) {
+      const expert = await expertRouter.chooseExpert({
+        domain: ctxAtual.intencao?.domain || 'content',
+        objetivo: params.objetivo || ctxAtual.intencao?.task || 'copy'
+      });
+
+      if (expert) {
+        params.expertId = expert.id;
+      }
+    }
+
+    if (step.skill === 'svg_generator' && !params.expertId) {
+      params.expertId =
+        ctxAtual.expert?.id ||
+        ctxAtual.copy?.expert?.id ||
+        null;
+    }
+
+    return params;
   }
 
   // ─── Executa skills em paralelo (quando não há dependência) ──────────────

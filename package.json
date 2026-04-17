@@ -2,11 +2,11 @@
   "name": "bot-system",
   "version": "3.0.0",
   "description": "Bot inteligente para Telegram com 37 skills especializadas, workflows compostos, MCPs de busca/scraping/memória e domínios de conteúdo, visual, áudio, pedaleira, autopesquisa, SVG extractor, Hunter, analytics, strategy e growth",
-  "main": "src/bot.js",
+  "main": "bot.js",
   "type": "module",
   "scripts": {
-    "start": "node src/bot.js",
-    "dev": "nodemon src/bot.js"
+    "start": "node bot.js",
+    "dev": "nodemon bot.js"
   },
   "dependencies": {
     "node-telegram-bot-api": "^0.66.0",

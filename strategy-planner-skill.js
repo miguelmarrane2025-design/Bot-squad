@@ -1,8 +1,8 @@
 // skills/executors/strategy-planner-skill.js
 // Skill: StrategyPlanner — Cria plano estratégico de 90 dias com marcos e ações.
 
-import { openaiStrong } from '../../integrations/openai.js';
-import { log } from '../../core/logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { log } from './logger.js';
 
 export default async function strategyPlannerSkill(ctx, params, tools) {
   const { webSearch, memoryMCP } = tools;

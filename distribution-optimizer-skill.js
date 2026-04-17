@@ -1,8 +1,8 @@
 // skills/executors/distribution-optimizer-skill.js
 // Skill: DistributionOptimizer — Maximiza o alcance de cada conteúdo produzido.
 
-import { openaiStrong } from '../../integrations/openai.js';
-import { log } from '../../core/logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { log } from './logger.js';
 
 export default async function distributionOptimizerSkill(ctx, params, tools) {
   const { webSearch, memoryMCP } = tools;

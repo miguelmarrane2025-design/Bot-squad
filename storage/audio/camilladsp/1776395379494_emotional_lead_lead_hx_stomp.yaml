@@ -1,0 +1,60 @@
+devices:
+  samplerate: 48000
+  chunksize: 1024
+  queuelimit: 4
+
+filters:
+  cabinet_ir:
+    type: Conv
+    parameters:
+      filename: "/opt/Bot-squad/storage/audio/blends/1776395379493_emotional_lead_hx_stomp_blend.wav"
+      type: Standard
+      format: FLOAT32LE
+  low_cut:
+    type: Biquad
+    parameters:
+      type: Highpass
+      freq: 88
+      q: 0.707
+  harsh_cut:
+    type: Biquad
+    parameters:
+      type: Peaking
+      freq: 3400
+      q: 1.1
+      gain: -2.4
+  high_cut:
+    type: Biquad
+    parameters:
+      type: Lowpass
+      freq: 7900
+      q: 0.707
+  presence:
+    type: Biquad
+    parameters:
+      type: Highshelf
+      freq: 2500
+      q: 0.707
+      gain: 1.2
+
+ladspa:
+  chain:
+    - plugin: tap_tubewarmth
+      label: tap_tubewarmth
+      role: organic_smoothing
+    - plugin: sc4m
+      label: sc4m
+      role: gentle_leveling
+
+pipeline:
+  - type: Filter
+    channel: 0
+    names:
+      - cabinet_ir
+      - low_cut
+      - harsh_cut
+      - high_cut
+      - presence
+
+meta:
+  output_name: "1776395379494_emotional_lead_lead_hx_stomp"

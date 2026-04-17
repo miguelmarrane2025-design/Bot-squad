@@ -3,8 +3,8 @@
 // Analisa dados históricos de performance para extrair padrões e recomendações.
 // Compara com benchmarks de mercado e gera relatórios acionáveis.
 
-import { openaiStrong } from '../../integrations/openai.js';
-import { log } from '../../core/logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { log } from './logger.js';
 
 export default async function performanceAnalystSkill(ctx, params, tools) {
   const { webSearch, memoryMCP } = tools;

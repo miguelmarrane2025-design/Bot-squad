@@ -1,8 +1,8 @@
 // skills/executors/content-repurposer-skill.js
 // Skill: ContentRepurposer — Transforma 1 conteúdo em 10+ formatos diferentes.
 
-import { openaiStrong } from '../../integrations/openai.js';
-import { log } from '../../core/logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { log } from './logger.js';
 
 export default async function contentRepurposerSkill(ctx, params, tools) {
   const { memoryMCP } = tools;

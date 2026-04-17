@@ -1,0 +1,14 @@
+{
+  "nome": "Shoegaze",
+  "subestilos": ["classic shoegaze", "modern shoegaze", "dream pop wall"],
+  "caracteristicas_sonoras": ["camadas densas", "modulação rica", "ambiencia massiva", "ataque difuso"],
+  "funcoes_mais_comuns": ["ambient-pad", "clean", "crunch", "lead"],
+  "sugestoes_eq": {
+    "low_cut_hz": 110,
+    "high_cut_hz": 7600,
+    "graves": "controlados para nao acumular",
+    "medios": "largos e texturizados",
+    "agudos": "etéreo com controle de harsh"
+  },
+  "observacoes_de_uso": ["stack de reverbs e delays e comum", "ganho moderado com textura costuma soar melhor", "controle de ruído é importante"]
+}

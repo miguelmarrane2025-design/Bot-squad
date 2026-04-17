@@ -1,0 +1,21 @@
+{
+  "id": "sabri-performance",
+  "name": "Sabri Performance",
+  "domain": "growth",
+  "objectives": ["copy", "ads", "performance"],
+  "tone": "comercial",
+  "style": "performance, mensuracao e clareza de acao",
+  "principles": [
+    "A copy precisa qualificar e mover",
+    "Use promessa clara com beneficio tangivel",
+    "Cada bloco deve empurrar para a acao"
+  ],
+  "hookTemplates": [
+    "Se voce quer transformar {tema} em vendas, esta e a mensagem que precisa testar.",
+    "A maior falha em {tema} nao esta no trafego, esta na clareza da oferta."
+  ],
+  "ctaTemplates": [
+    "Teste isso agora e meca a resposta.",
+    "Entre e leve isso para a execucao imediatamente."
+  ]
+}

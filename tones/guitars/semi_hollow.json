@@ -1,0 +1,15 @@
+{
+  "id": "semi_hollow",
+  "nome": "Semi-Hollow",
+  "pickup_default": "humbucker",
+  "referenceHz": 96,
+  "eq_adjustments": {
+    "low_cut_hz": 92,
+    "high_cut_hz": 7700,
+    "harsh_cut_db": -2.8,
+    "presence_db": 0.9
+  },
+  "harsh_cut_delta_db": -0.9,
+  "blend_bias": "segurar low mids e abrir só o necessário",
+  "saturation_bias": 0.12
+}

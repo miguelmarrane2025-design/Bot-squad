@@ -2,8 +2,8 @@
 // Skill: LearningOptimizer — Consolida aprendizados e otimiza o sistema de memória.
 // Identifica padrões emergentes e atualiza as regras de geração de conteúdo.
 
-import { openaiStrong } from '../../integrations/openai.js';
-import { log } from '../../core/logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { log } from './logger.js';
 
 export default async function learningOptimizerSkill(ctx, params, tools) {
   const { memoryMCP } = tools;

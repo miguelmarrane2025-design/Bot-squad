@@ -1,8 +1,8 @@
 // skills/executors/automation-manager-skill.js
 // Skill: AutomationManager — Mapeia e implementa automações no negócio digital.
 
-import { openaiStrong } from '../../integrations/openai.js';
-import { log } from '../../core/logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { log } from './logger.js';
 
 export default async function automationManagerSkill(ctx, params, tools) {
   const { webSearch, memoryMCP } = tools;

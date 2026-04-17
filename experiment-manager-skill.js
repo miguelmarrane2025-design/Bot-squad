@@ -1,8 +1,8 @@
 // skills/executors/experiment-manager-skill.js
 // Skill: ExperimentManager — Cria, rastreia e analisa testes A/B e experimentos de conteúdo.
 
-import { openaiStrong } from '../../integrations/openai.js';
-import { log } from '../../core/logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { log } from './logger.js';
 
 export default async function experimentManagerSkill(ctx, params, tools) {
   const { memoryMCP } = tools;

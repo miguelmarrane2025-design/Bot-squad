@@ -1,0 +1,47 @@
+[
+  {
+    "id": "video-learning-1776393603139",
+    "timestamp": "2026-04-17T02:40:03.139Z",
+    "contentType": "repurpose",
+    "expertId": "eugene-awareness",
+    "hookType": "statement",
+    "visualStyle": "sofisticado e orientado a consciencia do mercado",
+    "score": 9.65,
+    "metrics": {},
+    "payload": {
+      "tema": "marketing digital para iniciantes",
+      "hook": "Se voce ja tentou marketing digital para iniciantes e ainda nao viu resultado, talvez esteja atacando o problema errado.",
+      "cta": "Veja como aplicar isso com mais clareza agora."
+    }
+  },
+  {
+    "id": "video-learning-1776393603145",
+    "timestamp": "2026-04-17T02:40:03.145Z",
+    "contentType": "repurpose",
+    "expertId": "gary-direct",
+    "hookType": "question",
+    "visualStyle": "objetivo, agressivo e conversao imediata",
+    "score": 9.65,
+    "metrics": {},
+    "payload": {
+      "tema": "marketing digital para iniciantes",
+      "hook": "Quer parar de perder tempo com marketing digital para iniciantes e finalmente vender com clareza?",
+      "cta": "Entre agora e coloque isso em pratica."
+    }
+  },
+  {
+    "id": "video-learning-1776393603147",
+    "timestamp": "2026-04-17T02:40:03.148Z",
+    "contentType": "repurpose",
+    "expertId": "sugarman-story",
+    "hookType": "provocation",
+    "visualStyle": "narrativo e fluido",
+    "score": 9.65,
+    "metrics": {},
+    "payload": {
+      "tema": "marketing digital para iniciantes",
+      "hook": "Tudo mudou quando eu percebi o erro escondido por tras de marketing digital para iniciantes.",
+      "cta": "Continue e veja como isso se aplica no seu caso."
+    }
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "nome": "Blues",
+  "subestilos": ["texas blues", "chicago blues", "blues rock"],
+  "caracteristicas_sonoras": ["touch sensitive", "drive quente", "medios doces", "sustain natural"],
+  "funcoes_mais_comuns": ["clean", "crunch", "lead", "solo"],
+  "sugestoes_eq": {
+    "low_cut_hz": 75,
+    "high_cut_hz": 6500,
+    "graves": "redondos",
+    "medios": "ricos e musicais",
+    "agudos": "macios"
+  },
+  "observacoes_de_uso": ["deixe espaco para a dinamica das maos", "menos ganho costuma soar melhor", "spring reverb curto pode funcionar bem"]
+}

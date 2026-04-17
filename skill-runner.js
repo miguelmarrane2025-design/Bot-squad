@@ -4,9 +4,9 @@
 // (async function(ctx, params) → resultado).
 
 import { skillManager } from './skill-manager.js';
-import { workflowOrchestrator } from '../modules/workflow-orchestrator.js';
-import { contextManager } from '../modules/context-manager.js';
-import { log } from '../core/logger.js';
+import { workflowOrchestrator } from './workflow-orchestrator.js';
+import { contextManager } from './context-manager.js';
+import { log } from './logger.js';
 
 // ─── Executa uma skill individual ─────────────────────────────────────────────
 export async function executar(ctx, params = {}) {

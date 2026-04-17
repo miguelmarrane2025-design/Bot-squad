@@ -1,0 +1,21 @@
+{
+  "id": "dunford-positioning",
+  "name": "Dunford Positioning",
+  "domain": "strategy",
+  "objectives": ["positioning", "category", "strategy"],
+  "tone": "estrategico",
+  "style": "clareza de categoria e diferenciação",
+  "principles": [
+    "Defina contexto antes de defender solucao",
+    "Mostre para quem isso faz mais sentido",
+    "A diferenciação precisa ser simples de repetir"
+  ],
+  "hookTemplates": [
+    "Talvez o problema de {tema} nao seja execucao, e sim posicionamento.",
+    "Quando {tema} parece igual a todo o resto, a mensagem perde forca."
+  ],
+  "ctaTemplates": [
+    "Entre e reposicione isso com mais clareza.",
+    "Veja como enquadrar sua oferta no angulo certo."
+  ]
+}

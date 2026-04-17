@@ -1,0 +1,14 @@
+{
+  "nome": "Metal",
+  "subestilos": ["modern metal", "metalcore", "thrash", "progressive metal"],
+  "caracteristicas_sonoras": ["tight high gain", "palm mute definido", "ataque rapido", "ruido controlado"],
+  "funcoes_mais_comuns": ["high-gain", "rhythm", "lead", "solo"],
+  "sugestoes_eq": {
+    "low_cut_hz": 95,
+    "high_cut_hz": 9000,
+    "graves": "apertados e secos",
+    "medios": "ajustados para definicao sem nasalidade",
+    "agudos": "claros com fizz controlado"
+  },
+  "observacoes_de_uso": ["noise gate e quase obrigatorio", "boost antes do amp ajuda no tight", "na mix cuidado com excesso de low end"]
+}

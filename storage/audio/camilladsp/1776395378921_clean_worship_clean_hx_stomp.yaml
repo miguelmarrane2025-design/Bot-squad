@@ -1,0 +1,60 @@
+devices:
+  samplerate: 48000
+  chunksize: 1024
+  queuelimit: 4
+
+filters:
+  cabinet_ir:
+    type: Conv
+    parameters:
+      filename: "/opt/Bot-squad/storage/audio/blends/1776395378920_clean_worship_hx_stomp_blend.wav"
+      type: Standard
+      format: FLOAT32LE
+  low_cut:
+    type: Biquad
+    parameters:
+      type: Highpass
+      freq: 95
+      q: 0.707
+  harsh_cut:
+    type: Biquad
+    parameters:
+      type: Peaking
+      freq: 3400
+      q: 1.1
+      gain: -3.2
+  high_cut:
+    type: Biquad
+    parameters:
+      type: Lowpass
+      freq: 7600
+      q: 0.707
+  presence:
+    type: Biquad
+    parameters:
+      type: Highshelf
+      freq: 2500
+      q: 0.707
+      gain: 1.1
+
+ladspa:
+  chain:
+    - plugin: tap_tubewarmth
+      label: tap_tubewarmth
+      role: organic_smoothing
+    - plugin: sc4m
+      label: sc4m
+      role: gentle_leveling
+
+pipeline:
+  - type: Filter
+    channel: 0
+    names:
+      - cabinet_ir
+      - low_cut
+      - harsh_cut
+      - high_cut
+      - presence
+
+meta:
+  output_name: "1776395378921_clean_worship_clean_hx_stomp"

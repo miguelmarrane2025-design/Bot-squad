@@ -1,0 +1,15 @@
+{
+  "id": "p90",
+  "nome": "P90",
+  "pickup_default": "p90",
+  "referenceHz": 108,
+  "eq_adjustments": {
+    "low_cut_hz": 94,
+    "high_cut_hz": 7550,
+    "harsh_cut_db": -3.0,
+    "presence_db": 1.0
+  },
+  "harsh_cut_delta_db": -1.1,
+  "blend_bias": "equilibrar midrange forte com ar controlado",
+  "saturation_bias": 0.14
+}

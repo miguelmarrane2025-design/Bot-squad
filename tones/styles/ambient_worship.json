@@ -1,0 +1,11 @@
+{
+  "id": "ambient_worship",
+  "nome": "Ambient Worship",
+  "subestilos": ["cinematic_pad", "textural", "swell_driven"],
+  "caracteristicas_sonoras": ["cauda longa", "topo suave", "muito espaço", "transiente macio"],
+  "blends_recomendados": ["65/35", "70/30"],
+  "eq_sugerida": { "low_cut_hz": 110, "high_cut_hz": 7000, "harsh_cut_db": -2.3, "presence_db": 0.6 },
+  "funcao_na_banda": "colar a ambiencia e sustentar dinâmica da musica",
+  "observacoes_de_mix": ["abrir stereo sem exagerar brilho", "tirar low end para deixar o teclado respirar", "menos ataque de palheta"],
+  "ladspa": { "saturation_drive": 0.8, "warmth": 0.6 }
+}

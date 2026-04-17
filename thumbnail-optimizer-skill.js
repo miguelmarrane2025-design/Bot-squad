@@ -1,8 +1,8 @@
 // skills/executors/thumbnail-optimizer-skill.js
 // Skill: ThumbnailOptimizer — Analisa e cria conceitos de thumbnails de alta CTR.
 
-import { openaiStrong } from '../../integrations/openai.js';
-import { log } from '../../core/logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { log } from './logger.js';
 
 export default async function thumbnailOptimizerSkill(ctx, params, tools) {
   const { webSearch, memoryMCP } = tools;

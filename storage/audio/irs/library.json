@@ -1,0 +1,46 @@
+{
+  "items": [
+    {
+      "id": "ir_1776395839343_g58sra",
+      "fileName": "test_ir_a.wav",
+      "filePath": "/opt/Bot-squad/storage/audio/irs/raw/ir_1776395839343_g58sra_test_ir_a.wav",
+      "sampleRate": 48000,
+      "peakDb": -4.33,
+      "notes": "IR de teste A",
+      "tags": [],
+      "availableCatalogTags": [
+        "ac30_like",
+        "benson_like",
+        "dumble_like",
+        "bright",
+        "warm",
+        "smooth",
+        "harsh",
+        "worship_clean",
+        "ambient",
+        "emotional_lead"
+      ]
+    },
+    {
+      "id": "ir_1776395839372_u68dg3",
+      "fileName": "test_ir_b.wav",
+      "filePath": "/opt/Bot-squad/storage/audio/irs/raw/ir_1776395839372_u68dg3_test_ir_b.wav",
+      "sampleRate": 48000,
+      "peakDb": -4.33,
+      "notes": "IR de teste B",
+      "tags": [],
+      "availableCatalogTags": [
+        "ac30_like",
+        "benson_like",
+        "dumble_like",
+        "bright",
+        "warm",
+        "smooth",
+        "harsh",
+        "worship_clean",
+        "ambient",
+        "emotional_lead"
+      ]
+    }
+  ]
+}

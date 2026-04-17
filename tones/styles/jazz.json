@@ -1,0 +1,14 @@
+{
+  "nome": "Jazz",
+  "subestilos": ["straight ahead", "smooth jazz", "fusion jazz"],
+  "caracteristicas_sonoras": ["clean quente", "ataque arredondado", "medios ricos", "articulacao suave"],
+  "funcoes_mais_comuns": ["clean", "lead", "rhythm"],
+  "sugestoes_eq": {
+    "low_cut_hz": 70,
+    "high_cut_hz": 5800,
+    "graves": "redondos e controlados",
+    "medios": "cheios e detalhados",
+    "agudos": "contidos"
+  },
+  "observacoes_de_uso": ["captador do braço é comum", "compressao minima", "deixe espaço para o instrumento respirar"]
+}

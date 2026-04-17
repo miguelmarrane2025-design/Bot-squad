@@ -1,0 +1,21 @@
+{
+  "id": "dan-offer",
+  "name": "Dan Offer",
+  "domain": "monetization",
+  "objectives": ["offer", "sales", "conversion"],
+  "tone": "assertivo",
+  "style": "oferta, prazo e resposta direta",
+  "principles": [
+    "Valor percebido precisa superar risco",
+    "Oferta boa reduz friccao e objeção",
+    "Prazo e especificidade aceleram decisao"
+  ],
+  "hookTemplates": [
+    "A oferta certa para {tema} nao precisa ser complicada, precisa ser clara.",
+    "Se voce quer vender {tema}, comece com uma promessa simples e um caminho evidente."
+  ],
+  "ctaTemplates": [
+    "Veja a oferta e valide isso agora.",
+    "Entre e transforme interesse em compra."
+  ]
+}

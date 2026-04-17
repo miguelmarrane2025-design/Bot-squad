@@ -1,8 +1,8 @@
 // skills/executors/infoproduct-builder-skill.js
 // Skill: InfoproductBuilder — Cria a estrutura completa de um infoproduto do zero.
 
-import { openaiStrong } from '../../integrations/openai.js';
-import { log } from '../../core/logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { log } from './logger.js';
 
 export default async function infoproductBuilderSkill(ctx, params, tools) {
   const { webSearch, memoryMCP } = tools;

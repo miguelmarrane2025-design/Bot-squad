@@ -1,0 +1,15 @@
+{
+  "id": "prs",
+  "nome": "PRS",
+  "pickup_default": "humbucker",
+  "referenceHz": 104,
+  "eq_adjustments": {
+    "low_cut_hz": 88,
+    "high_cut_hz": 7900,
+    "harsh_cut_db": -2.4,
+    "presence_db": 1.2
+  },
+  "harsh_cut_delta_db": -0.7,
+  "blend_bias": "equilíbrio entre corpo e definição moderna",
+  "saturation_bias": 0.18
+}

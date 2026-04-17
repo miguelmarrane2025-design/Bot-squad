@@ -1,0 +1,57 @@
+{
+  "outputName": "1776395237097_church_drive_rhythm_mvave_tank_g",
+  "generatedAt": "2026-04-17T03:07:17.466Z",
+  "engine": "camilladsp+ladspa-compatible",
+  "eq": {
+    "low_cut_hz": 85,
+    "harsh_cut_db": -2.2,
+    "harsh_cut_center_hz": 3400,
+    "high_cut_hz": 8000,
+    "presence_db": 1.4
+  },
+  "ladspa": {
+    "plugins": [
+      {
+        "plugin": "tap_tubewarmth",
+        "label": "tap_tubewarmth",
+        "role": "organic_smoothing",
+        "controls": {
+          "drive": 1.75,
+          "warmth": 1.9
+        }
+      },
+      {
+        "plugin": "sc4m",
+        "label": "sc4m",
+        "role": "gentle_leveling",
+        "controls": {
+          "ratio": 1.6,
+          "attack_ms": 24,
+          "release_ms": 140,
+          "makeup_db": 0.8,
+          "mix": 0.1
+        }
+      }
+    ]
+  },
+  "device": "mvave_tank_g",
+  "style": "church_drive",
+  "function": "rhythm",
+  "guitar": "les_paul",
+  "blend": "75/25",
+  "camillaConfigPath": "/opt/Bot-squad/storage/audio/camilladsp/1776395237097_church_drive_rhythm_mvave_tank_g.yaml",
+  "renderedFiles": [
+    {
+      "sampleRate": 44100,
+      "filePath": "/opt/Bot-squad/storage/audio/renders/1776395237097_church_drive_rhythm_mvave_tank_g_44100.wav"
+    },
+    {
+      "sampleRate": 48000,
+      "filePath": "/opt/Bot-squad/storage/audio/renders/1776395237097_church_drive_rhythm_mvave_tank_g_48000.wav"
+    },
+    {
+      "sampleRate": 96000,
+      "filePath": "/opt/Bot-squad/storage/audio/renders/1776395237097_church_drive_rhythm_mvave_tank_g_96000.wav"
+    }
+  ]
+}

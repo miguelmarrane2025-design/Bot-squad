@@ -1,0 +1,11 @@
+{
+  "id": "pads",
+  "nome": "Pads",
+  "subestilos": ["ambient_pad", "shimmer_support", "wide_texture"],
+  "caracteristicas_sonoras": ["massa sonora", "topo sedoso", "grave filtrado", "imagem larga"],
+  "blends_recomendados": ["65/35", "70/30"],
+  "eq_sugerida": { "low_cut_hz": 125, "high_cut_hz": 6800, "harsh_cut_db": -2.4, "presence_db": 0.3 },
+  "funcao_na_banda": "preencher o campo estereo e sustentar harmonias",
+  "observacoes_de_mix": ["deixar muito espaço para voz", "quase nada de ataque", "mix de efeitos alto mas filtrado"],
+  "ladspa": { "saturation_drive": 0.6, "warmth": 0.7 }
+}

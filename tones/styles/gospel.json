@@ -1,0 +1,11 @@
+{
+  "id": "gospel",
+  "nome": "Gospel",
+  "subestilos": ["urban_gospel", "black_gospel", "neo_soul_church"],
+  "caracteristicas_sonoras": ["ataque rapido", "definicao de nota", "mids vivos", "grave controlado"],
+  "blends_recomendados": ["70/30", "75/25"],
+  "eq_sugerida": { "low_cut_hz": 95, "high_cut_hz": 7900, "harsh_cut_db": -2.6, "presence_db": 1.5 },
+  "funcao_na_banda": "trazer fraseado e base com definicao na frente da banda",
+  "observacoes_de_mix": ["menos reverb que worship", "mais foco em ataque da mao direita", "segurar high mids quando usar ponte"],
+  "ladspa": { "saturation_drive": 1.3, "warmth": 0.2 }
+}

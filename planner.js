@@ -2,7 +2,7 @@
 // Recebe a intenção classificada e quebra em etapas executáveis.
 // Cada etapa aponta para um módulo/worker específico.
 
-import { openaiStrong } from '../integrations/openai.js';
+import { openaiStrong } from './integrations/openai.js';
 import { log } from './logger.js';
 
 // Planos pré-definidos por domain/task (executados sem chamar OpenAI)
@@ -174,8 +174,16 @@ const PLANOS_FIXOS = {
     task: 'create_copy',
     descricao: '✍️ Gerando copy',
     steps: [
-      { modulo: 'squads/infoproduto/copy-generator', acao: 'gerar_copy_produto', params: { nicho: intencao.nicho || sessao.nicho } },
-      { modulo: 'squads/infoproduto/format-output', acao: 'formatar', params: {} }
+      {
+        modulo: 'skills/skill-runner',
+        acao: 'executar',
+        params: {
+          skillId: 'expert_copy',
+          nicho: intencao.nicho || sessao.nicho,
+          tipo: 'vendas',
+          objetivo: 'copy'
+        }
+      }
     ]
   }),
 
@@ -647,9 +655,13 @@ Retorne APENAS JSON com a estrutura:
       };
     }
   }
+
+  async planejar(intencao, sessao) {
+    return this.montar(intencao, sessao);
+  }
 }
 
 // Import tardio para evitar circular dependency
-import { openaiStrong as _openaiStrong } from '../integrations/openai.js';
+import { openaiStrong as _openaiStrong } from './integrations/openai.js';
 
 export const planner = new Planner();

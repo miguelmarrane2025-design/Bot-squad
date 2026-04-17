@@ -1,0 +1,8 @@
+{
+  "id": "solo",
+  "nome": "Solo",
+  "caracteristicas": ["foco nos medios", "sustain musical", "presenca sem aspereza"],
+  "eq_base": { "low_cut_hz": 92, "high_cut_hz": 7850, "harsh_cut_db": -2.7, "presence_db": 1.5 },
+  "uso_tipico": ["solos principais", "melodias emotivas", "climaxes"],
+  "transient": 0.59
+}

@@ -1,0 +1,15 @@
+{
+  "id": "tele",
+  "nome": "Telecaster",
+  "pickup_default": "single_coil",
+  "referenceHz": 116,
+  "eq_adjustments": {
+    "low_cut_hz": 100,
+    "high_cut_hz": 7400,
+    "harsh_cut_db": -3.8,
+    "presence_db": 0.8
+  },
+  "harsh_cut_delta_db": -1.6,
+  "blend_bias": "precisa conter ataque da ponte e evitar fizz",
+  "saturation_bias": 0.05
+}

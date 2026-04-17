@@ -2,8 +2,8 @@
 // Skill: AngleGenerator — Gera ângulos únicos de abordagem para conteúdo e copy.
 // Usa psicologia, dados de mercado e padrões virais para criar ângulos frescos.
 
-import { openaiStrong } from '../../integrations/openai.js';
-import { log } from '../../core/logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { log } from './logger.js';
 
 export default async function angleGeneratorSkill(ctx, params, tools) {
   const { webSearch, memoryMCP } = tools;

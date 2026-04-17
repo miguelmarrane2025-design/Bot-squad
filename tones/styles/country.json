@@ -1,0 +1,14 @@
+{
+  "nome": "Country",
+  "subestilos": ["modern country", "classic country", "country rock"],
+  "caracteristicas_sonoras": ["twang", "clean percussivo", "ataque rapido", "definicao em cordas agudas"],
+  "funcoes_mais_comuns": ["clean", "crunch", "rhythm", "lead"],
+  "sugestoes_eq": {
+    "low_cut_hz": 90,
+    "high_cut_hz": 8200,
+    "graves": "firmes e secos",
+    "medios": "limpos sem embolo",
+    "agudos": "presentes com twang controlado"
+  },
+  "observacoes_de_uso": ["compressor antes do amp e comum", "slapback delay funciona bem", "evite low mids excessivos"]
+}

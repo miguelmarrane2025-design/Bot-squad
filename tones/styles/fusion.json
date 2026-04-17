@@ -1,0 +1,14 @@
+{
+  "nome": "Fusion",
+  "subestilos": ["jazz fusion", "modern fusion", "prog fusion"],
+  "caracteristicas_sonoras": ["articulacao alta", "lead refinado", "clean complexo", "dinamica controlada"],
+  "funcoes_mais_comuns": ["clean", "lead", "solo", "crunch"],
+  "sugestoes_eq": {
+    "low_cut_hz": 80,
+    "high_cut_hz": 7200,
+    "graves": "definidos",
+    "medios": "ricos e focados",
+    "agudos": "claros sem exagero"
+  },
+  "observacoes_de_uso": ["compressao leve pode ajudar em linhas rápidas", "delay curto para solos pode funcionar bem", "priorize separacao entre notas"]
+}

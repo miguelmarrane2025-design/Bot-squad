@@ -1,0 +1,8 @@
+{
+  "id": "ambient_pad",
+  "nome": "Ambient Pad",
+  "caracteristicas": ["cauda longa", "transiente suave", "espaço"],
+  "eq_base": { "low_cut_hz": 110, "high_cut_hz": 7000, "harsh_cut_db": -2.5, "presence_db": 0.6 },
+  "uso_tipico": ["swells", "camadas", "introducoes atmosfericas"],
+  "transient": 0.45
+}

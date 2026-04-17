@@ -1,0 +1,15 @@
+{
+  "id": "les_paul",
+  "nome": "Les Paul",
+  "pickup_default": "humbucker",
+  "referenceHz": 98,
+  "eq_adjustments": {
+    "low_cut_hz": 85,
+    "high_cut_hz": 8000,
+    "harsh_cut_db": -2.2,
+    "presence_db": 1.4
+  },
+  "harsh_cut_delta_db": -0.6,
+  "blend_bias": "aceita mais definição sem perder corpo",
+  "saturation_bias": 0.25
+}

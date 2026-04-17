@@ -1,0 +1,11 @@
+{
+  "id": "base_limpa",
+  "nome": "Base Limpa",
+  "subestilos": ["verse_support", "clean_chords", "light_texture"],
+  "caracteristicas_sonoras": ["clara", "equilibrada", "sem excesso de efeito", "organica"],
+  "blends_recomendados": ["80/20", "75/25"],
+  "eq_sugerida": { "low_cut_hz": 90, "high_cut_hz": 7700, "harsh_cut_db": -3.0, "presence_db": 0.9 },
+  "funcao_na_banda": "sustentar a harmonia sem roubar foco",
+  "observacoes_de_mix": ["mais mid do que parece", "baixo e teclado agradecem low cut correto", "compressao minima"],
+  "ladspa": { "saturation_drive": 0.8, "warmth": 0.25 }
+}

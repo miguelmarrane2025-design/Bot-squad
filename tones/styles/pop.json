@@ -1,0 +1,14 @@
+{
+  "nome": "Pop",
+  "subestilos": ["pop moderno", "synth pop", "radio pop"],
+  "caracteristicas_sonoras": ["clean polido", "textura controlada", "brilho pop", "camadas leves"],
+  "funcoes_mais_comuns": ["clean", "crunch", "rhythm", "ambient-pad"],
+  "sugestoes_eq": {
+    "low_cut_hz": 100,
+    "high_cut_hz": 8500,
+    "graves": "enxutos",
+    "medios": "organizados para nao brigar com vocal",
+    "agudos": "abertos e brilhantes"
+  },
+  "observacoes_de_uso": ["partes simples costumam funcionar melhor", "use modulações com sutileza", "deixe espaço para synths e vocal"]
+}

@@ -2,8 +2,8 @@
 // Skill: MechanismBuilder — Cria o Mecanismo Único da oferta (o "porquê funciona").
 // O mecanismo é o diferencial que justifica por que SÓ você resolve o problema.
 
-import { openaiStrong } from '../../integrations/openai.js';
-import { log } from '../../core/logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { log } from './logger.js';
 
 export default async function mechanismBuilderSkill(ctx, params, tools) {
   const { webSearch, memoryMCP } = tools;

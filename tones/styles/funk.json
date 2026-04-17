@@ -1,0 +1,14 @@
+{
+  "nome": "Funk",
+  "subestilos": ["funk setentista", "neo funk", "funk pop"],
+  "caracteristicas_sonoras": ["clean seco", "ataque estalado", "grave recortado", "percussividade"],
+  "funcoes_mais_comuns": ["clean", "rhythm", "crunch"],
+  "sugestoes_eq": {
+    "low_cut_hz": 100,
+    "high_cut_hz": 8000,
+    "graves": "bem enxutos",
+    "medios": "claros para definição de acordes",
+    "agudos": "estalados sem dureza"
+  },
+  "observacoes_de_uso": ["wah e envelope filter podem entrar bem", "compressao leve ajuda na consistencia", "transiente e essencial"]
+}

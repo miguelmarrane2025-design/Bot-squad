@@ -1,0 +1,21 @@
+{
+  "id": "sugarman-story",
+  "name": "Sugarman Story",
+  "domain": "content",
+  "objectives": ["copy", "storytelling", "engagement"],
+  "tone": "envolvente",
+  "style": "narrativo e fluido",
+  "principles": [
+    "Use curiosidade para puxar a leitura adiante",
+    "Transforme explicacao em narrativa",
+    "Faça a CTA parecer continuacao natural do texto"
+  ],
+  "hookTemplates": [
+    "Tudo mudou quando eu percebi o erro escondido por tras de {tema}.",
+    "A virada em {tema} normalmente acontece quando voce entende esta unica ideia."
+  ],
+  "ctaTemplates": [
+    "Continue e veja como isso se aplica no seu caso.",
+    "Entre agora e avance para a proxima parte dessa transformacao."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "base_refrão",
+  "nome": "Base Refrão",
+  "subestilos": ["chorus_push", "open_drive", "anthem_support"],
+  "caracteristicas_sonoras": ["mais energia", "ataque amplo", "grave sob controle", "mids a frente"],
+  "blends_recomendados": ["75/25", "70/30"],
+  "eq_sugerida": { "low_cut_hz": 95, "high_cut_hz": 7600, "harsh_cut_db": -3.1, "presence_db": 1.2 },
+  "funcao_na_banda": "abrir o refrão e dar empurrão sem embolar",
+  "observacoes_de_mix": ["menos gain, mais definicao", "delay curto ajuda largura", "cuidado com pratos e synths no topo"],
+  "ladspa": { "saturation_drive": 1.3, "warmth": 0.35 }
+}

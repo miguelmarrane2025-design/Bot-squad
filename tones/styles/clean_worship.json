@@ -1,0 +1,11 @@
+{
+  "id": "clean_worship",
+  "nome": "Clean Worship",
+  "subestilos": ["intro_clean", "verse_clean", "transparent_chime"],
+  "caracteristicas_sonoras": ["clareza", "chime controlado", "grave enxuto", "dinamica"],
+  "blends_recomendados": ["80/20", "75/25"],
+  "eq_sugerida": { "low_cut_hz": 92, "high_cut_hz": 7700, "harsh_cut_db": -3.1, "presence_db": 1.0 },
+  "funcao_na_banda": "arpejos e desenhos de acordes com transparencia",
+  "observacoes_de_mix": ["deixar o vocal acima do brilho da guitarra", "controlar compressao", "delays discretos"],
+  "ladspa": { "saturation_drive": 0.9, "warmth": 0.3 }
+}

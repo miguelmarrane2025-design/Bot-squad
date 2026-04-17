@@ -1,0 +1,57 @@
+{
+  "outputName": "1776395237074_worship_clean_hx_stomp",
+  "generatedAt": "2026-04-17T03:07:17.440Z",
+  "engine": "camilladsp+ladspa-compatible",
+  "eq": {
+    "low_cut_hz": 95,
+    "harsh_cut_db": -3.2,
+    "harsh_cut_center_hz": 3400,
+    "high_cut_hz": 7600,
+    "presence_db": 1.1
+  },
+  "ladspa": {
+    "plugins": [
+      {
+        "plugin": "tap_tubewarmth",
+        "label": "tap_tubewarmth",
+        "role": "organic_smoothing",
+        "controls": {
+          "drive": 1.2000000000000002,
+          "warmth": 1.7999999999999998
+        }
+      },
+      {
+        "plugin": "sc4m",
+        "label": "sc4m",
+        "role": "gentle_leveling",
+        "controls": {
+          "ratio": 1.6,
+          "attack_ms": 24,
+          "release_ms": 140,
+          "makeup_db": 0.8,
+          "mix": 0.14
+        }
+      }
+    ]
+  },
+  "device": "hx_stomp",
+  "style": "worship",
+  "function": "clean",
+  "guitar": "strat",
+  "blend": "75/25",
+  "camillaConfigPath": "/opt/Bot-squad/storage/audio/camilladsp/1776395237074_worship_clean_hx_stomp.yaml",
+  "renderedFiles": [
+    {
+      "sampleRate": 44100,
+      "filePath": "/opt/Bot-squad/storage/audio/renders/1776395237074_worship_clean_hx_stomp_44100.wav"
+    },
+    {
+      "sampleRate": 48000,
+      "filePath": "/opt/Bot-squad/storage/audio/renders/1776395237074_worship_clean_hx_stomp_48000.wav"
+    },
+    {
+      "sampleRate": 96000,
+      "filePath": "/opt/Bot-squad/storage/audio/renders/1776395237074_worship_clean_hx_stomp_96000.wav"
+    }
+  ]
+}

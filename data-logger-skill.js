@@ -3,8 +3,8 @@
 // Registra, estrutura e organiza dados de performance de forma automática.
 // Captura métricas de conteúdo, conversões e engajamento para análise futura.
 
-import { openaiStrong } from '../../integrations/openai.js';
-import { log } from '../../core/logger.js';
+import { openaiStrong } from './integrations/openai.js';
+import { log } from './logger.js';
 
 export default async function dataLoggerSkill(ctx, params, tools) {
   const { memoryMCP } = tools;

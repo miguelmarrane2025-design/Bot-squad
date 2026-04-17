@@ -2,10 +2,43 @@
 // Skill: AudioSkill — Analisa IRs, presets e tom de guitarra com IA.
 // Adapter que integra workers de áudio ao sistema de skills.
 
-import { log } from '../../core/logger.js';
-import { parseJsonSafe } from '../../core/json-validator.js';
-import { irProcessor } from '../../workers/audio/ir-processor.js';
-import { presetAutoGenerator } from '../../workers/audio/preset-auto-generator.js';
+import { log } from './logger.js';
+import { parseJsonSafe } from './json-validator.js';
+import { writeFile, mkdir } from 'node:fs/promises';
+import path from 'node:path';
+import { irProcessor } from './ir-processor.js';
+import { audioEngine } from './audio-engine.js';
+import { toneLibrary } from './modules/tone-library.js';
+import { presetAutoGenerator } from './preset-auto-generator.js';
+import audioPanelAnalyzerSkill from './audio-panel-analyzer-skill.js';
+
+function slugify(value = '') {
+  return String(value)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '');
+}
+
+function mergeEq(...chains) {
+  return chains.reduce((acc, chain) => ({ ...acc, ...(chain || {}) }), {});
+}
+
+function buildZoomPreset({ styleProfile, functionProfile, deviceProfile, guitarProfile, substyle }) {
+  const eq = mergeEq(styleProfile.eq_sugerida, functionProfile.eq_base, deviceProfile.eq_base, guitarProfile.eq_adjustments);
+  return {
+    amp: substyle || (styleProfile.id.includes('gospel') ? 'US BLUES' : 'FD COMBO'),
+    cab: styleProfile.id.includes('gospel') ? '2x12' : '1x12',
+    chain: ['comp_light', 'amp', 'cab', 'eq', 'delay', 'reverb'],
+    eq,
+    notes: [
+      'Zoom G1 Four sem IR neste fluxo.',
+      ...deviceProfile.correcoes_tipicas,
+      `Blend recomendado apenas como referência tonal: ${styleProfile.blends_recomendados?.[0] || '75/25'}`
+    ]
+  };
+}
 
 export default async function audioSkill(ctx, params, tools) {
   const { openaiStrong, memoryMCP } = tools;
@@ -56,6 +89,172 @@ Retorne JSON:
   };
 
   try {
+    if (acao === 'analisar_imagem') {
+      return audioPanelAnalyzerSkill(ctx, params);
+    }
+
+    if (acao === 'process_ir') {
+      const filePath = params.filePath || params.caminho || ctx.sessao?.ultimoIR;
+      if (!filePath) {
+        return {
+          outputs: [{ tipo: 'texto', conteudo: '❌ Informe `filePath` de um arquivo .wav para processar o IR.' }]
+        };
+      }
+
+      const resultado = await irProcessor.processUploadedIR(filePath, {
+        blendWithPath: params.blendWithPath || null,
+        blend: params.blend || '75/25',
+        targetPeakDb: -6
+      });
+
+      const response = {
+        wavPath: resultado.wavPath,
+        eq: resultado.eq,
+        classificacao: resultado.classification,
+        sampleRate: resultado.analysis.sampleRate,
+        picoDbfs: resultado.analysis.peakDbfs,
+        espectro: resultado.analysis.spectrum,
+        blend: resultado.blend,
+        sugestoesDeUso: resultado.usageSuggestions,
+        originalPath: resultado.originalPath
+      };
+
+      if (userId) {
+        await memoryMCP.salvar('audio', `process_ir_${Date.now()}`, response, userId);
+      }
+
+      return response;
+    }
+
+    if (acao === 'ingest_ir_library') {
+      const filePaths = params.filePaths || params.caminhos || [];
+      if (!Array.isArray(filePaths) || filePaths.length === 0) {
+        return {
+          outputs: [{ tipo: 'texto', conteudo: '❌ Informe `filePaths` com uma lista de arquivos .wav para ingestão.' }]
+        };
+      }
+
+      const resultado = await irProcessor.ingestLibrary(filePaths, {
+        notes: params.notes || {}
+      });
+
+      const response = {
+        libraryPath: resultado.libraryPath,
+        rawDir: resultado.rawDir,
+        processedDir: resultado.processedDir,
+        items: resultado.items
+      };
+
+      if (userId) {
+        await memoryMCP.salvar('audio', `ir_library_ingest_${Date.now()}`, response, userId);
+      }
+
+      return response;
+    }
+
+    if (acao === 'tone_pro') {
+      const style = params.style || 'worship';
+      const substyle = params.substyle || style;
+      const funcao = params.function || params.funcao || 'clean';
+      const device = params.device || ctx.sessao?.pedaleira || 'hx_stomp';
+      const guitar = params.guitar || ctx.sessao?.guitarra || 'strat';
+      const pickup = params.pickup || ctx.sessao?.captador || 'single_coil';
+      const exportRates = params.exportRates || [44100, 48000, 96000];
+
+      const { styleProfile, functionProfile, deviceProfile, guitarProfile } = await toneLibrary.resolveSetup({
+        style,
+        funcao,
+        device,
+        guitar,
+        pickup
+      });
+
+      if (device === 'zoom_g1four') {
+        await mkdir(path.join(process.cwd(), 'storage', 'audio'), { recursive: true });
+        const preset = buildZoomPreset({ styleProfile, functionProfile, deviceProfile, guitarProfile, substyle });
+        const outputName = `${Date.now()}_${slugify(style)}_${slugify(device)}`;
+        const metadataPath = path.join(process.cwd(), 'storage', 'audio', `${outputName}.json`);
+        await writeFile(metadataPath, JSON.stringify({
+          generatedAt: new Date().toISOString(),
+          device,
+          style,
+          substyle,
+          function: funcao,
+          guitar,
+          pickup,
+          preset
+        }, null, 2), 'utf8');
+
+        const response = {
+          filePath: metadataPath,
+          device,
+          settings: preset,
+          blend: styleProfile.blends_recomendados?.[0] || '75/25',
+          notes: [
+            ...deviceProfile.observacoes_de_uso,
+            ...styleProfile.observacoes_de_mix
+          ]
+        };
+
+        if (userId) {
+          await memoryMCP.salvar('audio', 'ultimo_tone_pro', response, userId);
+        }
+
+        return response;
+      }
+
+      const blend = params.blend || styleProfile.blends_recomendados?.[0] || '75/25';
+      const blendResult = await irProcessor.criarBlendSeguro({
+        style,
+        blend,
+        guitarProfile,
+        device
+      });
+      const outputName = `${Date.now()}_${slugify(style)}_${slugify(funcao)}_${slugify(device)}`;
+      const renderResult = await audioEngine.renderTone({
+        outputName,
+        styleProfile,
+        functionProfile,
+        deviceProfile,
+        guitarProfile,
+        blendResult,
+        exportRates
+      });
+
+      const response = {
+        filePath: renderResult.filePath,
+        device,
+        settings: {
+          style: styleProfile.nome,
+          substyle,
+          function: functionProfile.nome,
+          guitar: guitarProfile.nome,
+          pickup,
+          eq: mergeEq(styleProfile.eq_sugerida, functionProfile.eq_base, deviceProfile.eq_base, guitarProfile.eq_adjustments),
+          exports: renderResult.renderedFiles,
+          gainStage: renderResult.settings.gainStage,
+          camillaConfigPath: renderResult.settings.camillaConfigPath
+        },
+        blend: {
+          ratio: blendResult.blend,
+          irA: blendResult.params.irA,
+          irB: blendResult.params.irB,
+          filePath: blendResult.filePath
+        },
+        notes: [
+          ...deviceProfile.observacoes_de_uso,
+          ...styleProfile.observacoes_de_mix,
+          ...blendResult.warnings
+        ]
+      };
+
+      if (userId) {
+        await memoryMCP.salvar('audio', 'ultimo_tone_pro', response, userId);
+      }
+
+      return response;
+    }
+
     // ── Preset automático ────────────────────────────────────────────────
     if (acao === 'preset_auto') {
       const presetParams = {
